@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services | Blink Moving & Storage</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Arial', sans-serif; background: #080d14; background-image: radial-gradient(ellipse at 20% 30%, rgba(59,130,246,0.08) 0%, transparent 50%); color: #e6e6e6; overflow-x: hidden; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 60px; background: rgba(8,13,20,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(59,130,246,0.2); position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.2rem; font-weight: bold; color: #3b82f6; letter-spacing: 2px; text-transform: uppercase; }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul a { color: #e6e6e6; text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    nav ul a:hover { color: #3b82f6; }
+    .page-header { text-align: center; padding: 80px 20px 60px; }
+    .page-header h1 { font-size: 2.5rem; letter-spacing: 4px; text-transform: uppercase; color: #3b82f6; margin-bottom: 10px; }
+    .page-header p { color: #777; }
+    .divider { display: flex; align-items: center; gap: 20px; padding: 0 60px; margin: 10px 0; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background: linear-gradient(to right, transparent, rgba(59,130,246,0.3), transparent); }
+    .divider span { color: #3b82f6; }
+    .service-section { padding: 60px; max-width: 1100px; margin: 0 auto; }
+    .service-block { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; margin-bottom: 40px; background: rgba(59,130,246,0.04); backdrop-filter: blur(16px); border: 1px solid rgba(59,130,246,0.15); border-radius: 16px; padding: 40px; transition: all 0.3s; cursor: pointer; }
+    .service-block:hover { border-color: rgba(59,130,246,0.4); transform: translateY(-3px); box-shadow: 0 10px 36px rgba(59,130,246,0.1); }
+    .service-block.expanded { border-color: rgba(59,130,246,0.6); background: rgba(59,130,246,0.08); }
+    .service-icon { font-size: 4rem; text-align: center; }
+    .service-info h2 { font-size: 1.4rem; color: #3b82f6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; }
+    .service-info p { color: #888; line-height: 1.8; margin-bottom: 15px; font-size: 0.95rem; }
+    .service-info ul { list-style: none; }
+    .service-info ul li { color: #777; font-size: 0.9rem; padding: 6px 0; border-bottom: 1px solid rgba(59,130,246,0.08); }
+    .service-info ul li::before { content: '✦ '; color: #3b82f6; font-size: 0.7rem; }
+    .price-tag { display: inline-block; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); border-radius: 20px; padding: 6px 18px; color: #3b82f6; font-size: 0.85rem; margin-top: 15px; }
+    .cta-bar { text-align: center; padding: 60px 20px; }
+    .cta-bar h2 { font-size: 1.8rem; letter-spacing: 3px; text-transform: uppercase; color: #3b82f6; margin-bottom: 15px; }
+    .cta-bar p { color: #777; margin-bottom: 30px; }
+    .btn { display: inline-block; padding: 15px 40px; background: #3b82f6; color: #080d14; text-decoration: none; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 0.85rem; border-radius: 6px; transition: all 0.3s; margin: 0 8px; position: relative; overflow: hidden; }
+    .btn:hover { background: #2563eb; box-shadow: 0 0 24px rgba(59,130,246,0.4); transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 2px solid #3b82f6; color: #3b82f6; }
+    .btn-outline:hover { background: #3b82f6; color: #080d14; }
+    .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.3); width: 100px; height: 100px; margin-left: -50px; margin-top: -50px; animation: rippleAnim 0.6s linear; pointer-events: none; }
+    @keyframes rippleAnim { from{transform:scale(0);opacity:1} to{transform:scale(4);opacity:0} }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    footer { padding: 25px 60px; text-align: center; border-top: 1px solid rgba(59,130,246,0.1); color: #333; font-size: 0.8rem; margin-top: 40px; }
+    footer a { color: #3b82f6; text-decoration: none; }
+    @media(max-width:600px){ nav{padding:15px 20px;} .service-block{grid-template-columns:1fr;} .service-section{padding:30px 20px;} }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Blink Moving</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="page-header"><h1>Our Services</h1><p>Click any service to learn more</p></div>
+  <div class="divider"><span>✦</span></div>
+  <section class="service-section">
+    <div class="service-block fade-in">
+      <div class="service-icon">🏠</div>
+      <div class="service-info">
+        <h2>Local Moving</h2>
+        <p>Moving within the Greater Boston area? We handle everything from packing to unloading — fast, careful, and on schedule. No surprise fees.</p>
+        <ul>
+          <li>Studio to large home moves</li>
+          <li>Same-day moves available</li>
+          <li>Furniture disassembly & reassembly</li>
+          <li>Protective wrapping included</li>
+          <li>Flat-rate pricing available</li>
+        </ul>
+        <span class="price-tag">Free Quote — (774) 208-1093</span>
+      </div>
+    </div>
+    <div class="service-block fade-in">
+      <div class="service-icon">🚛</div>
+      <div class="service-info">
+        <h2>Long Distance Moving</h2>
+        <p>Moving out of state? We coordinate the full move so your stuff arrives safely wherever you're going. Licensed for interstate transport.</p>
+        <ul>
+          <li>Interstate moves across New England</li>
+          <li>Full inventory tracking</li>
+          <li>Delivery window scheduling</li>
+          <li>Fully insured transport</li>
+          <li>Professional packing service available</li>
+        </ul>
+        <span class="price-tag">Custom Quotes Available</span>
+      </div>
+    </div>
+    <div class="service-block fade-in">
+      <div class="service-icon">📦</div>
+      <div class="service-info">
+        <h2>Packing Services</h2>
+        <p>Don't lift a finger. We bring all the materials and pack your entire home safely and efficiently. Everything labeled and organized.</p>
+        <ul>
+          <li>Full-home packing</li>
+          <li>Fragile & specialty item packing</li>
+          <li>Box supply included</li>
+          <li>Unpacking at new location</li>
+          <li>Same-day packing available</li>
+        </ul>
+        <span class="price-tag">Add-On to Any Move</span>
+      </div>
+    </div>
+    <div class="service-block fade-in">
+      <div class="service-icon">🏢</div>
+      <div class="service-info">
+        <h2>Storage Solutions</h2>
+        <p>Need somewhere safe to keep your belongings between moves or during a renovation? Our clean, secure storage options have you covered.</p>
+        <ul>
+          <li>Short & long-term storage</li>
+          <li>Secure, climate-controlled units</li>
+          <li>Easy in and out access</li>
+          <li>Inventory management</li>
+          <li>Flexible monthly rates</li>
+        </ul>
+        <span class="price-tag">Monthly Rates Available</span>
+      </div>
+    </div>
+  </section>
+  <div class="divider"><span>✦</span></div>
+  <div class="cta-bar fade-in">
+    <h2>Ready to Move?</h2>
+    <p>Call for a free, no-obligation quote today</p>
+    <a href="tel:7742081093" class="btn">Call (774) 208-1093</a>
+    <a href="contact.html" class="btn btn-outline">Get Quote Online</a>
+  </div>
+  <footer>© 2026 Blink Moving & Storage · Watertown, MA · <a href="tel:7742081093">(774) 208-1093</a></footer>
+  <script>
+    const observer = new IntersectionObserver((e) => { e.forEach(en => { if(en.isIntersecting) en.target.classList.add('visible'); }); }, {threshold:0.1});
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    document.querySelectorAll('.service-block').forEach(b => b.addEventListener('click', () => b.classList.toggle('expanded')));
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const r = document.createElement('span'); r.className='ripple';
+        const rect = this.getBoundingClientRect();
+        r.style.left=(e.clientX-rect.left)+'px'; r.style.top=(e.clientY-rect.top)+'px';
+        this.appendChild(r); setTimeout(()=>r.remove(),600);
+      });
+    });
+  </script>
+</body>
+</html>
